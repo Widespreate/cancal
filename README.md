@@ -4,11 +4,12 @@
 
 本项目是一个基于 Spring Boot 和 Canal 实现的 MySQL 数据库数据同步应用。通过 Canal 监听 MySQL 数据库的 binlog 日志，实时捕获数据变化（新增、修改、删除），并进行相应的业务处理。
 
-## 技术栈
+## 技术栈≤
 
 - Spring Boot 2.4.5
 - Canal 1.2.1-RELEASE
 - MySQL
+
 - Lombok
 
 ## 快速开始
