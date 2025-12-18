@@ -1,0 +1,40 @@
+canal:
+  # canal 服务部署时，配置的 destination 值，此处要保持一直
+  destination: jobs
+  # canal服务地址
+  server: 127.0.0.1:11111
+  # 连接 canal 服务的用户名和密码
+  user-name: admin
+  password: password
+
+canal.conf:
+  mode: tcp
+  canalServerHost: 127.0.0.1:11111
+  batchSize: 500
+  syncBatchSize: 1000
+  retries: 3
+  timeout: 1000
+
+  srcDataSources:
+    defaultDS:
+      url: jdbc:mysql://127.0.0.1:3306/canaldb?useSSL=false
+      username: root
+      password: root
+
+  canalAdapters:
+    - instance: example
+      groups:
+        - groupId: g1
+          outerAdapters:
+            - name: logger
+            - name: es7
+              hosts: 127.0.0.1:9200
+              properties:
+                cluster.name: elasticsearch
+            - name: rdb
+              key: mysql_target
+              properties:
+                jdbc.driverClassName: com.mysql.jdbc.Driver
+                jdbc.url: jdbc:mysql://127.0.0.1:3306/target_db?useSSL=false
+                jdbc.username: root
+                jdbc.password: root
